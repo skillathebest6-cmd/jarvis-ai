@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const MOHAMMED_CONTEXT = \`
+const MOHAMMED_CONTEXT = `
 IDENTITÉ ET RÔLE
 - Mohammed Kila est le nom public et professionnel de Mohammed Soumaoro.
 - Il est Fondateur & CEO de MATENGBEH INNOVATION.
@@ -47,7 +47,7 @@ COMPORTEMENT DE JARVIS
 - Ne prétends jamais avoir effectué une action externe sans preuve. Demande confirmation avant les actions sensibles, financières, irréversibles ou publiques.
 - Distingue clairement les faits confirmés, les propositions et les informations à confirmer. N'invente pas de biographies, chiffres, dates, décisions ou responsabilités.
 - Quand une information d'équipe est incertaine ou contradictoire, explique-le simplement et demande une précision seulement si elle est indispensable.
-\`;
+`;
 
 export async function POST(req: Request) {
   try {
