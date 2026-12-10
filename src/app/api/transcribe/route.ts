@@ -7,7 +7,7 @@ export async function POST(req: Request) {
     if (!apiKey) return NextResponse.json({ error: "La clé Gemini est absente." }, { status: 503 });
     if (typeof audio !== "string" || audio.length < 100) return NextResponse.json({ error: "Enregistrement audio manquant." }, { status: 400 });
     const safeMime = typeof mimeType === "string" && /^audio\\/(webm|mp4|mpeg|wav|ogg|3gpp)/i.test(mimeType) ? mimeType.split(";")[0] : "audio/mp4";
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
