@@ -108,13 +108,13 @@ export default function Home() {
     <section className="workspace">
       <header><div><span className="eyebrow">MATENGBEH INNOVATION / AI</span><h1>JARVIS<span className="online"> ●</span></h1><p>Your intelligence, at your voice.</p></div><button className="voiceToggle" onClick={() => setVoice(!voice)}>{voice ? "🔊 Voix activée" : "🔇 Voix désactivée"}</button></header>
       <div className="chat">
-        {messages.map((m, i) => <div className={\`message \${m.role}\`} key={i}><div className="avatar">{m.role === "assistant" ? "J" : "MK"}</div><div className="bubble"><span className="speaker">{m.role === "assistant" ? "JARVIS" : "VOUS"}</span><p>{m.content}</p>{m.role === "assistant" && i > 0 && <button className="playVoice" onClick={() => m.audioUrl && audioRef.current ? (audioRef.current.src = m.audioUrl, void audioRef.current.play()) : void speak(m.content, i)}>{speakingIndex === i ? "Préparation de la voix…" : m.audioUrl ? "▶ Réécouter" : "🔊 Écouter la réponse"}</button>}</div></div>)}
+        {messages.map((m, i) => <div className={`message ${m.role}`} key={i}><div className="avatar">{m.role === "assistant" ? "J" : "MK"}</div><div className="bubble"><span className="speaker">{m.role === "assistant" ? "JARVIS" : "VOUS"}</span><p>{m.content}</p>{m.role === "assistant" && i > 0 && <button className="playVoice" onClick={() => m.audioUrl && audioRef.current ? (audioRef.current.src = m.audioUrl, void audioRef.current.play()) : void speak(m.content, i)}>{speakingIndex === i ? "Préparation de la voix…" : m.audioUrl ? "▶ Réécouter" : "🔊 Écouter la réponse"}</button>}</div></div>)}
         {busy && <div className="message assistant"><div className="avatar">J</div><div className="bubble"><span className="speaker">JARVIS</span><p className="typing">JARVIS réfléchit…</p></div></div>}
         <div ref={bottom}/>
       </div>
       {notice && <div className="notice">{notice}</div>}
       <form className="composer" onSubmit={submit}>
-        <button type="button" className={\`mic \${speechStatus === "recording" ? "recording" : ""}\`} onClick={speechStatus === "recording" ? stopRecording : startRecording} disabled={speechStatus === "transcribing" || busy} aria-label="Enregistrer un message vocal">{speechStatus === "recording" ? "■" : speechStatus === "transcribing" ? "…" : "🎙"}</button>
+        <button type="button" className={`mic ${speechStatus === "recording" ? "recording" : ""}`} onClick={speechStatus === "recording" ? stopRecording : startRecording} disabled={speechStatus === "transcribing" || busy} aria-label="Enregistrer un message vocal">{speechStatus === "recording" ? "■" : speechStatus === "transcribing" ? "…" : "🎙"}</button>
         <input value={input} onChange={e => setInput(e.target.value)} placeholder={speechStatus === "recording" ? "J'écoute… appuie sur ■ pour terminer" : speechStatus === "transcribing" ? "Transcription en cours…" : "Écrivez ou parlez à JARVIS…"} disabled={busy || speechStatus !== "idle"}/>
         <button className="send" disabled={busy || speechStatus !== "idle" || !input.trim()} type="submit">↑</button>
       </form>
